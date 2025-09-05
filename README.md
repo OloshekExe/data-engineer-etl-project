@@ -12,32 +12,36 @@
 
 ## 🏗️ Структура проекта
 
-data-engineer-etl-project/
-├── 📁 csv_to_postgres_etl/ # Основная задача: CSV → PostgreSQL
-│ ├── company_loader.py # Загрузка с проверкой дубликатов
-│ ├── companies.csv # Пример данных
-│ └── top_regions.sql # SQL: топ-10 регионов
-│
-├── 📁 api_json_to_postgres/ # Практика: JSON по API → PostgreSQL
-│
-├── 📁 sql_inactive_companies/ # SQL: компании без заказов
-│
-├── 📁 fns_zakupki_etl/ # Описание регулярного обновления
-│
-├── 📁 deploy/ # Автоматизация
-│ ├── run_loader.bat # Запуск в Windows
-│ └── cron_setup.sh # Запуск в Linux/WSL
-│
-├── 📁 airflow/dags/
-│ └── company_loader_dag.py # DAG для Airflow
-│
-├── 📁 config/
-│ └── .env.example # Шаблон переменных окружения
-│
-├── requirements.txt # Зависимости
-├── README.md # Этот файл
-├── LICENSE # Лицензия (MIT)
-└── Теоретическая_часть.md # Ответы на теоретические вопросы
+Проект организован следующим образом:
+
+- `csv_to_postgres_etl/` — основная задача: загрузка данных из CSV в PostgreSQL  
+  - `company_loader.py` — скрипт загрузки с проверкой дубликатов  
+  - `companies.csv` — исходный файл с данными  
+  - `top_regions.sql` — SQL-запрос: топ-10 регионов по количеству компаний  
+
+- `api_json_to_postgres/` — практика: загрузка JSON через API в PostgreSQL  
+
+- `sql_inactive_companies/` — SQL-задача: выявление компаний без заказов  
+
+- `fns_zakupki_etl/` — описание архитектуры регулярного обновления данных из ФНС  
+
+- `deploy/` — автоматизация запуска  
+  - `run_loader.bat` — скрипт для запуска в Windows  
+  - `cron_setup.sh` — скрипт для настройки cron в Linux/WSL  
+
+- `airflow/dags/` — оркестрация  
+  - `company_loader_dag.py` — DAG для Airflow  
+
+- `config/` — конфигурационные файлы  
+  - `.env.example` — шаблон переменных окружения  
+
+- `requirements.txt` — список зависимостей Python  
+
+- `README.md` — этот файл  
+
+- `LICENSE` — лицензия (MIT)  
+
+- `Теоретическая_часть.md` — ответы на теоретические вопросы
 
 ## 🛠️ Технологии
 
@@ -51,5 +55,6 @@ data-engineer-etl-project/
 | Автоматизация | WSL, Планировщик Windows |
 | Конфигурация | `.env`, `python-dotenv` |
 | Управление зависимостями | `pip`, `requirements.txt` |
+
 
 ---
